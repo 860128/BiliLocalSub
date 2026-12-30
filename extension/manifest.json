@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "B站字幕助手 · 本地显卡极速版",
+  "version": "1.1.0",
+  "description": "优先秒抓B站官方/AI字幕；无字幕时一键调用本地 RTX 显卡 SenseVoice 极速识别，内置 0 Token 一键翻译双语字幕、时间轴跳转与 SRT 导出。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*",
+    "https://*.bilibili.com/*",
+    "https://*.hdslb.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/list/watchlater*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站字幕助手 · 本地显卡极速版",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
